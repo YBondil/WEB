@@ -1,0 +1,127 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0; 
+  min-height: 100vh; 
+  display: flex;
+  justify-content: center;
+  align-items: center; 
+  background-color: #13131f; 
+  /* On s'assure que le texte par défaut soit lisible sur le fond sombre */
+  color: white; 
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Style des sous-titres (statut du jeu) */
+h2 {
+  font-size: 1.2rem;
+  font-weight: normal;
+  color: #a0a0b5; /* Un gris clair bleuté discret */
+  margin-bottom: 0.5rem;
+}
+
+.status {
+  min-height: 40px; /* Évite que le plateau bouge quand le texte apparaît */
+  margin-bottom: 1rem;
+}
+
+.status h3{
+  margin: 0;
+  font-size: 1.5rem;
+  color: #00f2fe; 
+}
+
+.red{
+  margin: 0;
+  font-size: 1.5rem;
+  color:  #ff5f40; 
+}
+.blue{
+  margin: 0;
+  font-size: 1.5rem;
+  color: #00f2fe; 
+}
+.white{
+  margin: 0;
+  font-size: 1.5rem;
+  color: #FFFFFF;
+}
+
+
+.game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: sans-serif;
+  /* margin-top supprimé car Flexbox sur le body centre déjà tout parfaitement */
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 5px; 
+  background-color: #4facfe; 
+  padding: 5px;
+  border-radius: 8px;
+  width: 320px;
+  height: 320px;
+}
+
+.cell {
+  background-color: #1a1a2e;
+  border: none;
+  font-size: 4rem;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background-color 0.2s ease, transform 0.1s;
+  border-radius: 4px;
+  
+  /* Sécurités anti-chevauchement : */
+  margin: 0; 
+  padding: 0;
+  width: 100%;  /* Prend 100% de la fraction (1fr) allouée par la grille */
+  height: 100%; /* Prend 100% de la fraction (1fr) allouée par la grille */
+  overflow: hidden; /* Coupe tout ce qui essaierait de dépasser de la case */
+}
+
+.cell:hover {
+  background-color: #2a2a4a; /* Légèrement plus clair au survol */
+}
+
+/* Petit effet d'enfoncement quand on clique */
+.cell:active {
+  transform: scale(0.95); 
+}
+
+/* Style du bouton Recommencer */
+.reset {
+  margin-top: 2rem;
+  padding: 10px 20px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #13131f; /* Texte sombre sur fond clair */
+  background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.reset:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 242, 254, 0.4);
+}
